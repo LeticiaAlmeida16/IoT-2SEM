@@ -1,0 +1,193 @@
+[
+    {
+        "id": "2eddb957353677bb",
+        "type": "tab",
+        "label": "Fluxo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "8015f264c102462c",
+        "type": "aedes broker",
+        "z": "2eddb957353677bb",
+        "name": "MeuBroker",
+        "mqtt_port": 1883,
+        "mqtt_ws_bind": "port",
+        "mqtt_ws_port": "",
+        "mqtt_ws_path": "",
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "persistence_bind": "memory",
+        "dburl": "",
+        "usetls": false,
+        "x": 200,
+        "y": 180,
+        "wires": [
+            [
+                "8ce662ee46d1e56c"
+            ],
+            [
+                "14a0bb893dc73ddc"
+            ]
+        ]
+    },
+    {
+        "id": "8ce662ee46d1e56c",
+        "type": "debug",
+        "z": "2eddb957353677bb",
+        "name": "debug status",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 370,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "14a0bb893dc73ddc",
+        "type": "debug",
+        "z": "2eddb957353677bb",
+        "name": "debug publicações",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 390,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "69a2826d1c027c5c",
+        "type": "mqtt in",
+        "z": "2eddb957353677bb",
+        "name": "MQTTin",
+        "topic": "lab1",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "d583657e0111c92d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 260,
+        "wires": [
+            [
+                "95e649384128680a"
+            ]
+        ]
+    },
+    {
+        "id": "664b578cbb349006",
+        "type": "mqtt out",
+        "z": "2eddb957353677bb",
+        "name": "MQTTout",
+        "topic": "lab1",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d583657e0111c92d",
+        "x": 660,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "a8666cf9e2b177b2",
+        "type": "inject",
+        "z": "2eddb957353677bb",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "Lele",
+        "payloadType": "str",
+        "x": 530,
+        "y": 260,
+        "wires": [
+            [
+                "664b578cbb349006"
+            ]
+        ]
+    },
+    {
+        "id": "95e649384128680a",
+        "type": "debug",
+        "z": "2eddb957353677bb",
+        "name": "debug lab1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 330,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "d583657e0111c92d",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "2dfb3afd6ee82f67",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-aedes": "0.15.0"
+        }
+    }
+]
